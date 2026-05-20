@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SEO IN 90 DAYS — Mission to Page One</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #050810;
+  --deep: #090f20;
+  --card: #0c1427;
+  --border: rgba(255,255,255,0.07);
+  --pulse: #00e8b5;
+  --pulse-dim: rgba(0,232,181,0.12);
+  --solar: #ffc94a;
+  --solar-dim: rgba(255,201,74,0.1);
+  --nova: #ff5e7e;
+  --nova-dim: rgba(255,94,126,0.1);
+  --star: #d0dcff;
+  --muted: #6b7ca0;
+  --white: #ffffff;
+  --r: 14px;
+  --r-sm: 10px;
+  --display: 'Orbitron', sans-serif;
+  --body: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{background:var(--void);color:var(--star);font-family:var(--body);font-size:16px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+#sf{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.sd{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d) ease-in-out infinite alternate;}
+@keyframes tw{from{opacity:var(--o);}to{opacity:calc(var(--o)*0.15);}}
+.nebula-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 10% 15%,rgba(13,27,78,0.65) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 90% 80%,rgba(0,232,181,0.04) 0%,transparent 55%);}
+
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 16px;}
+@media(min-width:600px){.wrap{padding:0 24px;}}
+
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 20px 60px;position:relative;z-index:1;}
+.orbit-ring{position:absolute;border-radius:50%;border:1px solid rgba(0,232,181,0.07);animation:spin var(--rs) linear infinite;pointer-events:none;}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--pulse);text-transform:uppercase;border:1px solid rgba(0,232,181,0.25);border-radius:20px;padding:6px 16px;margin-bottom:28px;display:inline-block;background:var(--pulse-dim);animation:glow 3s ease-in-out infinite alternate;}
+@keyframes glow{from{box-shadow:0 0 8px rgba(0,232,181,0.2);}to{box-shadow:0 0 22px rgba(0,232,181,0.45);}}
+
+.hero-title{font-family:var(--display);font-size:clamp(32px,10vw,80px);font-weight:900;line-height:1.0;margin-bottom:6px;}
+.hero-title .t1{color:#fff;display:block;}
+.hero-title .t2{color:transparent;-webkit-text-stroke:1.5px var(--pulse);display:block;}
+.hero-title .t3{display:block;font-size:clamp(11px,3vw,16px);letter-spacing:clamp(4px,2vw,10px);margin-top:14px;background:linear-gradient(90deg,var(--solar),var(--nova));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+.hero-sub{font-size:clamp(14px,3.5vw,16px);color:var(--muted);max-width:520px;margin:24px auto 40px;line-height:1.8;}
+.hero-sub b{color:var(--pulse);font-weight:500;}
+.scroll-hint{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:6px;animation:bob 2s ease-in-out infinite alternate;}
+.scroll-hint::after{content:'↓';color:var(--pulse);font-size:16px;}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(6px)}}
+
+.nav{position:sticky;top:0;z-index:100;background:rgba(5,8,16,0.93);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-inner{display:flex;overflow-x:auto;max-width:760px;margin:0 auto;padding:0 8px;scrollbar-width:none;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nb{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--muted);background:none;border:none;padding:13px 14px;cursor:pointer;white-space:nowrap;position:relative;transition:color .2s;flex-shrink:0;-webkit-tap-highlight-color:transparent;}
+.nb::after{content:'';position:absolute;bottom:0;left:15%;right:15%;height:2px;background:var(--pulse);border-radius:2px;transform:scaleX(0);transition:transform .25s;}
+.nb.active,.nb:hover{color:var(--pulse);}
+.nb.active::after,.nb:hover::after{transform:scaleX(1);}
+
+section{padding:56px 0;position:relative;z-index:1;}
+@media(min-width:600px){section{padding:72px 0;}}
+.sec-label{font-family:var(--mono);font-size:9px;letter-spacing:4px;color:var(--pulse);text-transform:uppercase;margin-bottom:10px;}
+.sec-title{font-family:var(--display);font-size:clamp(20px,5vw,34px);font-weight:700;line-height:1.15;margin-bottom:16px;color:#fff;}
+.sec-intro{font-size:15px;color:rgba(208,220,255,0.7);max-width:640px;margin-bottom:40px;line-height:1.8;}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,232,181,0.2),transparent);margin-bottom:48px;}
+
+.phase-banner{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);background:linear-gradient(135deg,rgba(12,20,39,0.9) 0%,rgba(9,15,32,0.6) 100%);padding:24px 20px;margin-bottom:32px;position:relative;}
+.phase-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.p1 .phase-banner::before{background:linear-gradient(90deg,var(--pulse),transparent);}
+.p2 .phase-banner::before{background:linear-gradient(90deg,var(--solar),transparent);}
+.p3 .phase-banner::before{background:linear-gradient(90deg,var(--nova),transparent);}
+.phase-tag{font-family:var(--mono);font-size:9px;letter-spacing:3px;margin-bottom:10px;display:block;}
+.p1 .phase-tag{color:var(--pulse);}
+.p2 .phase-tag{color:var(--solar);}
+.p3 .phase-tag{color:var(--nova);}
+.phase-banner h2{font-family:var(--display);font-size:clamp(16px,4vw,24px);font-weight:700;color:#fff;margin-bottom:10px;}
+.phase-banner p{font-size:14px;color:var(--muted);line-height:1.75;}
+
+.week{border:1px solid var(--border);border-radius:var(--r);margin-bottom:12px;overflow:hidden;transition:border-color .25s;}
+.week.open{border-color:rgba(0,232,181,0.2);}
+.p2 .week.open{border-color:rgba(255,201,74,0.2);}
+.p3 .week.open{border-color:rgba(255,94,126,0.2);}
+.week-hd{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--card);border:none;cursor:pointer;width:100%;text-align:left;-webkit-tap-highlight-color:transparent;transition:background .2s;}
+.week-hd:hover{background:rgba(255,255,255,0.03);}
+.week-hd:active{background:rgba(0,232,181,0.06);}
+.wk-tag{font-family:var(--mono);font-size:9px;letter-spacing:2px;flex-shrink:0;width:52px;}
+.p1 .wk-tag{color:var(--pulse);}
+.p2 .wk-tag{color:var(--solar);}
+.p3 .wk-tag{color:var(--nova);}
+.wk-emoji{font-size:18px;flex-shrink:0;}
+.wk-title{font-size:14px;font-weight:500;color:#fff;flex:1;line-height:1.4;}
+.wk-arr{color:var(--muted);font-size:16px;flex-shrink:0;transition:transform .3s;user-select:none;}
+.week.open .wk-arr{transform:rotate(90deg);color:var(--pulse);}
+.p2 .week.open .wk-arr{color:var(--solar);}
+.p3 .week.open .wk-arr{color:var(--nova);}
+.week-body{display:none;padding:4px 18px 20px;background:rgba(5,8,16,0.4);border-top:1px solid var(--border);}
+.week.open .week-body{display:block;}
+
+.info-box{border-radius:var(--r-sm);padding:14px 16px;margin:16px 0;font-size:14px;line-height:1.75;}
+.info-box b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:3px;margin-bottom:8px;}
+.info-pulse{background:var(--pulse-dim);border-left:3px solid var(--pulse);}
+.info-pulse b{color:var(--pulse);}
+.info-solar{background:var(--solar-dim);border-left:3px solid var(--solar);}
+.info-solar b{color:var(--solar);}
+.info-nova{background:var(--nova-dim);border-left:3px solid var(--nova);}
+.info-nova b{color:var(--nova);}
+.analogy{border-radius:var(--r-sm);padding:14px 16px;background:rgba(255,201,74,0.06);border:1px solid rgba(255,201,74,0.15);font-size:14px;color:rgba(255,220,130,0.9);font-style:italic;margin:16px 0;line-height:1.75;}
+.analogy::before{content:'🚀  ';font-style:normal;}
+.warn{border-radius:var(--r-sm);padding:14px 16px;background:rgba(255,94,126,0.07);border:1px solid rgba(255,94,126,0.2);font-size:13px;color:rgba(255,180,190,0.9);margin:16px 0;line-height:1.7;}
+.warn::before{content:'⚠️  ';}
+.tip{border-radius:var(--r-sm);padding:14px 16px;background:rgba(255,201,74,0.07);border:1px solid rgba(255,201,74,0.18);font-size:13px;color:rgba(255,220,140,0.9);margin:16px 0;line-height:1.7;}
+.tip::before{content:'💡  ';}
+
+.tasks-label{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--muted);margin:20px 0 10px;}
+.task-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:14px;color:rgba(208,220,255,0.8);line-height:1.6;}
+.task-item:last-child{border-bottom:none;}
+.tc{width:22px;height:22px;flex-shrink:0;margin-top:1px;border:1.5px solid rgba(0,232,181,0.35);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .2s;-webkit-tap-highlight-color:transparent;min-width:22px;}
+.tc.done{background:var(--pulse);border-color:var(--pulse);color:var(--void);}
+.tc.done~span{text-decoration:line-through;opacity:0.4;}
+
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;}
+@media(max-width:400px){.tool-grid{grid-template-columns:1fr;}}
+.tc-card{background:rgba(12,20,39,0.7);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 14px;}
+.tc-card .tn{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px;}
+.tc-card .td{font-size:12px;color:var(--muted);line-height:1.5;}
+.tag-free{font-family:var(--mono);font-size:9px;color:var(--pulse);letter-spacing:1px;margin-top:6px;display:block;}
+.tag-paid{font-family:var(--mono);font-size:9px;color:var(--solar);letter-spacing:1px;margin-top:6px;display:block;}
+
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:24px 0;}
+@media(min-width:480px){.stat-row{grid-template-columns:repeat(4,1fr);}}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 12px;text-align:center;}
+.stat-v{font-family:var(--display);font-size:clamp(18px,5vw,26px);font-weight:700;color:var(--pulse);margin-bottom:4px;}
+.stat-l{font-size:11px;color:var(--muted);line-height:1.4;}
+
+.quiz-block{border-radius:var(--r);overflow:hidden;border:1px solid rgba(0,232,181,0.2);margin-top:32px;}
+.quiz-hd{display:flex;align-items:center;gap:10px;padding:14px 18px;background:linear-gradient(135deg,rgba(0,232,181,0.08),rgba(0,232,181,0.03));border-bottom:1px solid rgba(0,232,181,0.15);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;}
+.quiz-hd-icon{font-size:18px;}
+.quiz-hd-text{flex:1;}
+.quiz-hd-text h3{font-family:var(--mono);font-size:10px;letter-spacing:3px;color:var(--pulse);margin-bottom:2px;}
+.quiz-hd-text p{font-size:13px;color:var(--muted);}
+.quiz-hd-arr{color:var(--pulse);font-size:16px;transition:transform .3s;}
+.quiz-block.qopen .quiz-hd-arr{transform:rotate(90deg);}
+.quiz-body{display:none;padding:20px 18px;background:rgba(5,8,16,0.5);}
+.quiz-block.qopen .quiz-body{display:block;}
+
+.q-item{margin-bottom:22px;}
+.q-item:last-of-type{margin-bottom:0;}
+.q-text{font-size:14px;font-weight:500;color:#fff;margin-bottom:12px;line-height:1.6;}
+.q-num{font-family:var(--mono);font-size:9px;color:var(--pulse);letter-spacing:2px;margin-bottom:6px;display:block;}
+.q-options{display:flex;flex-direction:column;gap:8px;}
+.q-opt{padding:11px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:13px;color:var(--star);cursor:pointer;transition:all .2s;line-height:1.5;-webkit-tap-highlight-color:transparent;text-align:left;width:100%;display:flex;align-items:center;gap:10px;font-family:var(--body);}
+.q-opt:hover{border-color:rgba(0,232,181,0.3);background:rgba(0,232,181,0.04);}
+.q-opt.correct{border-color:var(--pulse);background:rgba(0,232,181,0.1);color:#fff;}
+.q-opt.wrong{border-color:var(--nova);background:rgba(255,94,126,0.08);color:rgba(255,200,200,0.8);}
+.q-opt.disabled{pointer-events:none;opacity:0.5;}
+.q-opt.correct.disabled,.q-opt.wrong.disabled{opacity:1;}
+.q-opt.wrong.disabled{opacity:0.6;}
+.opt-bullet{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--muted);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;transition:all .2s;}
+.q-opt.correct .opt-bullet{border-color:var(--pulse);background:var(--pulse);color:var(--void);}
+.q-opt.wrong .opt-bullet{border-color:var(--nova);background:var(--nova);color:#fff;}
+.q-feedback{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.6;display:none;}
+.q-feedback.show{display:block;}
+.q-feedback.fb-ok{background:rgba(0,232,181,0.08);color:rgba(180,255,230,0.9);border:1px solid rgba(0,232,181,0.2);}
+.q-feedback.fb-ok::before{content:'✅  ';}
+.q-feedback.fb-err{background:rgba(255,94,126,0.08);color:rgba(255,180,190,0.9);border:1px solid rgba(255,94,126,0.2);}
+.q-feedback.fb-err::before{content:'❌  ';}
+.quiz-result{margin-top:20px;padding:14px 16px;border-radius:var(--r-sm);text-align:center;display:none;border:1px solid rgba(0,232,181,0.25);background:rgba(0,232,181,0.05);}
+.quiz-result.show{display:block;}
+.quiz-result .qr-score{font-family:var(--display);font-size:28px;font-weight:700;color:var(--pulse);margin-bottom:6px;}
+.quiz-result .qr-msg{font-size:13px;color:var(--muted);}
+.quiz-reset{margin-top:12px;padding:9px 20px;background:none;border:1px solid rgba(0,232,181,0.3);border-radius:20px;color:var(--pulse);font-family:var(--mono);font-size:10px;letter-spacing:2px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .2s;}
+.quiz-reset:hover{background:var(--pulse-dim);}
+
+.p2 .quiz-block{border-color:rgba(255,201,74,0.2);}
+.p2 .quiz-hd{background:linear-gradient(135deg,rgba(255,201,74,0.08),rgba(255,201,74,0.03));border-bottom-color:rgba(255,201,74,0.15);}
+.p2 .quiz-hd-text h3{color:var(--solar);}
+.p2 .quiz-hd-arr{color:var(--solar);}
+.p2 .quiz-result{border-color:rgba(255,201,74,0.25);background:rgba(255,201,74,0.05);}
+.p2 .quiz-result .qr-score{color:var(--solar);}
+.p2 .quiz-reset{border-color:rgba(255,201,74,0.3);color:var(--solar);}
+.p2 .quiz-reset:hover{background:var(--solar-dim);}
+.p2 .q-num{color:var(--solar);}
+.p3 .quiz-block{border-color:rgba(255,94,126,0.2);}
+.p3 .quiz-hd{background:linear-gradient(135deg,rgba(255,94,126,0.08),rgba(255,94,126,0.03));border-bottom-color:rgba(255,94,126,0.15);}
+.p3 .quiz-hd-text h3{color:var(--nova);}
+.p3 .quiz-hd-arr{color:var(--nova);}
+.p3 .quiz-result{border-color:rgba(255,94,126,0.25);background:rgba(255,94,126,0.05);}
+.p3 .quiz-result .qr-score{color:var(--nova);}
+.p3 .quiz-reset{border-color:rgba(255,94,126,0.3);color:var(--nova);}
+.p3 .q-num{color:var(--nova);}
+
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(min-width:500px){.kpi-grid{grid-template-columns:repeat(3,1fr);}}
+.kpi-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 14px;position:relative;overflow:hidden;}
+.kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--pulse),transparent);}
+.kpi-ico{font-size:22px;margin-bottom:10px;}
+.kpi-name{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:2px;margin-bottom:6px;}
+.kpi-val{font-family:var(--display);font-size:clamp(16px,4vw,22px);font-weight:700;color:#fff;margin-bottom:4px;}
+.kpi-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+
+.gloss-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+@media(min-width:500px){.gloss-grid{grid-template-columns:1fr 1fr;}}
+.gloss-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;}
+.gloss-term{font-family:var(--display);font-size:12px;font-weight:700;color:var(--pulse);margin-bottom:6px;}
+.gloss-def{font-size:13px;color:rgba(208,220,255,0.65);line-height:1.6;}
+
+.prog-pill{position:fixed;bottom:16px;right:16px;z-index:200;background:rgba(9,15,32,0.95);border:1px solid rgba(0,232,181,0.25);border-radius:20px;padding:8px 14px;display:flex;align-items:center;gap:8px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(0,0,0,0.4);}
+.prog-label{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:2px;}
+.prog-count{font-family:var(--display);font-size:14px;font-weight:700;color:var(--pulse);}
+.prog-bar{width:50px;height:3px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--pulse),var(--solar));transition:width .4s;width:0%;}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:36px 24px;text-align:center;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:2px;}
+footer .gl{color:var(--pulse);}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(0,232,181,0.2);border-radius:2px;}
+@media(max-width:380px){.week-hd{padding:14px;gap:8px;}.week-body{padding:4px 14px 18px;}}
+</style>
+</head>
+<body>
+<div class="nebula-bg"></div>
+<div id="sf"></div>
+
+<div class="prog-pill">
+  <div class="prog-label">DONE</div>
+  <div class="prog-count" id="pc">0/0</div>
+  <div class="prog-bar"><div class="prog-fill" id="pf"></div></div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="orbit-ring" style="width:min(500px,130vw);height:min(500px,130vw);top:50%;left:50%;transform:translate(-50%,-50%);--rs:70s;"></div>
+  <div class="orbit-ring" style="width:min(700px,180vw);height:min(700px,180vw);top:50%;left:50%;transform:translate(-50%,-50%);--rs:110s;animation-direction:reverse;border-color:rgba(255,201,74,0.04);"></div>
+  <div class="badge">MISSION BRIEF // OPERATION RANK-1</div>
+  <h1 class="hero-title">
+    <span class="t1">SEO IN</span>
+    <span class="t2">90 DAYS</span>
+    <span class="t3">Launch Your Business to Page One</span>
+  </h1>
+  <p class="hero-sub">A complete mission guide for <b>founders, experts &amp; specialists</b> who want to rank on Google — without hiring an agency or learning to code.</p>
+  <div class="scroll-hint">INITIATE LAUNCH SEQUENCE</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nb active" onclick="goTo('intro')">BRIEF</button>
+    <button class="nb" onclick="goTo('p1')">PHASE I</button>
+    <button class="nb" onclick="goTo('p2')">PHASE II</button>
+    <button class="nb" onclick="goTo('p3')">PHASE III</button>
+    <button class="nb" onclick="goTo('kpi')">KPIs</button>
+    <button class="nb" onclick="goTo('glos')">GLOSSARY</button>
+  </div>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+<div class="wrap">
+  <div class="sec-label">MISSION BRIEFING</div>
+  <h2 class="sec-title">What Is SEO &amp; Why Should You Care?</h2>
+  <p class="sec-intro">SEO — Search Engine Optimisation — is how you make Google find you, trust you, and show you to the right people at the right moment. Done right, it's the most powerful long-term growth channel you'll ever build.</p>
+  <div class="analogy">Google is the universe's biggest librarian. Your website is a book. SEO is how you make sure that librarian picks YOUR book when someone asks for exactly what you offer.</div>
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-v">68%</div><div class="stat-l">of clicks go to the top 3 results</div></div>
+    <div class="stat-card"><div class="stat-v">0.63%</div><div class="stat-l">of searchers click page 2 of Google</div></div>
+    <div class="stat-card"><div class="stat-v">14.6%</div><div class="stat-l">avg. conversion rate from SEO leads</div></div>
+    <div class="stat-card"><div class="stat-v">~6mo</div><div class="stat-l">to see serious long-term results</div></div>
+  </div>
+  <div class="info-box info-pulse"><b>WHO IS THIS FOR?</b>You're a founder, consultant, coach, or specialist. No dedicated marketing team. You want to understand SEO well enough to do the basics yourself — or speak intelligently to anyone you hire. No jargon. No fluff. Just what works.</div>
+  <div class="warn">SEO is NOT a magic button. It takes 3–6 months to see meaningful results. But once it kicks in, it works 24/7 — 365 days a year.</div>
+  <div class="tip">Think of SEO like planting an orchard. Ads are like buying fruit at a supermarket — fast, but you pay every time. SEO is planting trees — takes time, but then you harvest forever.</div>
+  <div style="margin:32px 0 20px;">
+    <div class="sec-label">YOUR MISSION STRUCTURE</div>
+    <div class="stat-row" style="grid-template-columns:repeat(3,1fr);">
+      <div class="stat-card" style="border-color:rgba(0,232,181,0.2);"><div class="stat-v" style="color:var(--pulse);">I</div><div class="stat-l" style="color:var(--pulse);font-weight:600;">Days 1–30</div><div class="stat-l" style="margin-top:4px;">Foundation &amp; Research</div></div>
+      <div class="stat-card" style="border-color:rgba(255,201,74,0.2);"><div class="stat-v" style="color:var(--solar);">II</div><div class="stat-l" style="color:var(--solar);font-weight:600;">Days 31–60</div><div class="stat-l" style="margin-top:4px;">Content &amp; On-Page</div></div>
+      <div class="stat-card" style="border-color:rgba(255,94,126,0.2);"><div class="stat-v" style="color:var(--nova);">III</div><div class="stat-l" style="color:var(--nova);font-weight:600;">Days 61–90</div><div class="stat-l" style="margin-top:4px;">Authority &amp; Scale</div></div>
+    </div>
+  </div>
+  <div class="quiz-block" id="qz-intro">
+    <div class="quiz-hd" onclick="toggleQuiz('qz-intro')"><div class="quiz-hd-icon">🧪</div><div class="quiz-hd-text"><h3>TEST YOURSELF</h3><p>3 quick questions on what you just read</p></div><div class="quiz-hd-arr">›</div></div>
+    <div class="quiz-body">
+      <div class="q-item"><span class="q-num">Q 01</span><div class="q-text">What percentage of Google searchers click on results from page 2?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-intro',0)"><span class="opt-bullet"></span>About 15%</button><button class="q-opt" onclick="answer(this,false,'qz-intro',0)"><span class="opt-bullet"></span>About 8%</button><button class="q-opt" onclick="answer(this,true,'qz-intro',0)"><span class="opt-bullet"></span>Less than 1%</button><button class="q-opt" onclick="answer(this,false,'qz-intro',0)"><span class="opt-bullet"></span>About 25%</button></div><div class="q-feedback">Only 0.63% of searchers go to page 2. This is why ranking on page 1 is non-negotiable — page 2 is essentially invisible.</div></div>
+      <div class="q-item"><span class="q-num">Q 02</span><div class="q-text">In the orchard analogy, what does paid advertising (Google Ads) represent?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-intro',1)"><span class="opt-bullet"></span>Planting trees</button><button class="q-opt" onclick="answer(this,true,'qz-intro',1)"><span class="opt-bullet"></span>Buying fruit at a supermarket</button><button class="q-opt" onclick="answer(this,false,'qz-intro',1)"><span class="opt-bullet"></span>Watering the trees</button><button class="q-opt" onclick="answer(this,false,'qz-intro',1)"><span class="opt-bullet"></span>Picking fruit from your own trees</button></div><div class="q-feedback">Paid ads = buying fruit every time (fast but costly). SEO = planting trees (slow at first, then you harvest forever for free).</div></div>
+      <div class="q-item"><span class="q-num">Q 03</span><div class="q-text">How long does it typically take to see serious SEO results?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-intro',2)"><span class="opt-bullet"></span>1–2 weeks</button><button class="q-opt" onclick="answer(this,false,'qz-intro',2)"><span class="opt-bullet"></span>1–2 months</button><button class="q-opt" onclick="answer(this,true,'qz-intro',2)"><span class="opt-bullet"></span>3–6 months</button><button class="q-opt" onclick="answer(this,false,'qz-intro',2)"><span class="opt-bullet"></span>2+ years</button></div><div class="q-feedback">3–6 months is the realistic timeline. The work you do today pays off in 3–6 months — which is exactly why starting NOW matters.</div></div>
+      <div class="quiz-result" id="qz-intro-res"></div>
+      <button class="quiz-reset" onclick="resetQuiz('qz-intro')" style="display:none;" id="qz-intro-rst">↺ RETRY</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PHASE 1 -->
+<section id="p1" class="p1">
+<div class="wrap">
+  <div class="divider"></div>
+  <div class="sec-label">PHASE ONE · DAYS 1–30</div>
+  <div class="phase-banner"><span class="phase-tag">MISSION: BUILD YOUR LAUNCHPAD</span><h2>Foundation &amp; Intelligence</h2><p>Before you launch a rocket, you build the launchpad. Set up your tools, understand how Google currently sees your site, and do the keyword research that will guide everything for the next 60 days.</p></div>
+
+  <div class="week open">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 1</span><span class="wk-emoji">🔭</span><span class="wk-title">Set Up Mission Control — Your SEO Tools</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-pulse"><b>WHY THIS MATTERS</b>You can't improve what you can't measure. Before touching a single word on your site, install these two free tools so Google can talk directly to you.</div>
+      <div class="tool-grid">
+        <div class="tc-card"><div class="tn">Google Search Console</div><div class="td">Shows which keywords bring visitors. Flags errors Google finds on your site.</div><span class="tag-free">FREE</span></div>
+        <div class="tc-card"><div class="tn">Google Analytics 4</div><div class="td">Tracks visitors, how they behave, and what they do on your pages.</div><span class="tag-free">FREE</span></div>
+        <div class="tc-card"><div class="tn">Screaming Frog</div><div class="td">Crawls your site like Google. Finds broken links, missing titles, duplicate content.</div><span class="tag-free">FREE up to 500 URLs</span></div>
+        <div class="tc-card"><div class="tn">Ahrefs / Semrush</div><div class="td">Advanced keyword research, competitor analysis, backlink tracking.</div><span class="tag-paid">PAID — optional for now</span></div>
+      </div>
+      <div class="tasks-label">✅ YOUR TASKS THIS WEEK</div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Create a Google Search Console account and verify your website (takes ~15 min via HTML tag)</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Install Google Analytics 4 on your site via Google Tag Manager or a WordPress plugin</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Submit your sitemap to Search Console — find it at yourwebsite.com/sitemap.xml</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Run Screaming Frog on your site and export the report. Just look at it — don't panic yet.</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Check your PageSpeed score at pagespeed.web.dev — note your score to track improvement</span></div>
+      <div class="tip">On WordPress? Install the free Yoast SEO or RankMath plugin. It handles 80% of technical SEO basics automatically.</div>
+    </div>
+  </div>
+
+  <div class="week">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 2</span><span class="wk-emoji">🗺️</span><span class="wk-title">Keyword Research — Find Your Constellation</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-pulse"><b>WHAT IS KEYWORD RESEARCH?</b>Keywords are the exact phrases people type into Google when they need what you offer. Keyword research means finding which words to target — ones real customers actually search, but not so competitive that you have zero chance of ranking.</div>
+      <div class="analogy">Keywords are star coordinates. Without the right map, you're drifting in the wrong galaxy entirely.</div>
+      <p style="font-size:14px;color:var(--muted);margin:16px 0 10px;">3 types of keywords you need to understand:</p>
+      <div class="tool-grid">
+        <div class="tc-card" style="border-color:rgba(0,232,181,0.18);"><div class="tn" style="color:var(--pulse);">Head Keywords</div><div class="td">"SEO agency" — high traffic, insane competition. A long-term play only.</div></div>
+        <div class="tc-card" style="border-color:rgba(255,201,74,0.18);"><div class="tn" style="color:var(--solar);">Mid-Tail</div><div class="td">"SEO for restaurants" — medium traffic, medium competition. Your sweet spot.</div></div>
+        <div class="tc-card" style="border-color:rgba(0,232,181,0.18);grid-column:1/-1;"><div class="tn" style="color:var(--pulse);">Long-Tail</div><div class="td">"how to choose an SEO agency for a small restaurant" — low traffic but HIGH intent. Easiest to rank. Often most profitable.</div></div>
+      </div>
+      <div class="tasks-label">✅ YOUR TASKS THIS WEEK</div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>List 20 problems your business solves — written as if a customer would type them into Google</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Use Google's free Keyword Planner (in Google Ads) to check search volumes for your list</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Google your top 5 keywords and study the first 10 results — who ranks? What do they write about?</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Find 10 long-tail keywords using Google's "People Also Ask" boxes and autocomplete suggestions</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Build a simple spreadsheet: Keyword | Monthly Searches | Difficulty (Easy/Med/Hard) | Priority</span></div>
+      <div class="tip">The "People Also Ask" box in Google is a goldmine. Every question there is something real people type. Answer those questions and you'll rank for featured snippets.</div>
+    </div>
+  </div>
+
+  <div class="week">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 3</span><span class="wk-emoji">🔬</span><span class="wk-title">Technical SEO Audit — Check Your Spacecraft</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-pulse"><b>WHAT IS TECHNICAL SEO?</b>Technical SEO makes sure Google CAN actually read and index your site. It's like checking your spacecraft for holes before launch. Great content means nothing if Google can't crawl your pages.</div>
+      <p style="font-size:14px;color:var(--muted);margin:16px 0 10px;">6 technical issues that kill most small business sites:</p>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span><strong style="color:#fff;">Slow page speed</strong> — Google penalises slow sites. Check PageSpeed Insights. Aim for 70+ score.</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span><strong style="color:#fff;">Not mobile-friendly</strong> — 60%+ of searches happen on phones. Use Google's Mobile-Friendly Test tool.</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span><strong style="color:#fff;">No HTTPS (SSL)</strong> — Your site must start with https://. Non-secure sites lose rankings and trust.</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span><strong style="color:#fff;">Broken links (404 errors)</strong> — Fix them using your Screaming Frog export from Week 1.</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span><strong style="color:#fff;">Duplicate content</strong> — Same content on multiple pages confuses Google. Use canonical tags.</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span><strong style="color:#fff;">Missing title tags &amp; meta descriptions</strong> — Every page needs a unique, keyword-rich title.</span></div>
+      <div class="warn">Fix in this order for maximum impact: (1) HTTPS, (2) Page Speed, (3) Mobile, (4) Broken Links. Don't try to fix everything at once.</div>
+      <div class="tip">Enable caching, compress images with TinyPNG or ShortPixel, and use Cloudflare's free plan. These 3 steps alone often boost your PageSpeed score by 20–30 points.</div>
+    </div>
+  </div>
+
+  <div class="week">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 4</span><span class="wk-emoji">🧭</span><span class="wk-title">Competitor Intelligence — Study the Stars Around You</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-pulse"><b>COMPETITOR ANALYSIS</b>Your SEO competitors are NOT necessarily your business competitors — they're anyone ranking for your keywords. Study them. Reverse-engineer what's working for them.</div>
+      <div class="analogy">You don't need to invent gravity. Study how other rockets launched successfully, then build a better one.</div>
+      <div class="tasks-label">✅ YOUR TASKS THIS WEEK</div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Google your 5 most important keywords. List the top 5 sites that consistently appear.</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Study their content — how long are their articles? What topics do they cover? What questions do they answer?</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Check their site structure — how do they organise pages and navigation?</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Use Ahrefs' free Backlink Checker to see how many links point to your competitors</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Identify 3 topics where competitors rank but their content is weak — those are your opportunities</span></div>
+      <div class="tip">Look for "content gaps" — keywords your competitors rank for that you don't even have content about yet. This is your fastest path to new traffic.</div>
+    </div>
+  </div>
+
+  <div class="quiz-block" id="qz-p1">
+    <div class="quiz-hd" onclick="toggleQuiz('qz-p1')"><div class="quiz-hd-icon">🧪</div><div class="quiz-hd-text"><h3>TEST YOURSELF — PHASE I</h3><p>4 questions on Foundation &amp; Intelligence</p></div><div class="quiz-hd-arr">›</div></div>
+    <div class="quiz-body">
+      <div class="q-item"><span class="q-num">Q 01</span><div class="q-text">Which free Google tool shows you exactly which keywords bring visitors AND flags errors Google finds on your site?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p1',0)"><span class="opt-bullet"></span>Google Analytics 4</button><button class="q-opt" onclick="answer(this,true,'qz-p1',0)"><span class="opt-bullet"></span>Google Search Console</button><button class="q-opt" onclick="answer(this,false,'qz-p1',0)"><span class="opt-bullet"></span>Google Keyword Planner</button><button class="q-opt" onclick="answer(this,false,'qz-p1',0)"><span class="opt-bullet"></span>Google Tag Manager</button></div><div class="q-feedback">Google Search Console is your direct line to Google. It shows keyword performance AND technical issues Google encounters on your site.</div></div>
+      <div class="q-item"><span class="q-num">Q 02</span><div class="q-text">"How to choose the best accountant for a small ecommerce business" — what type of keyword is this?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p1',1)"><span class="opt-bullet"></span>Head keyword</button><button class="q-opt" onclick="answer(this,false,'qz-p1',1)"><span class="opt-bullet"></span>Mid-tail keyword</button><button class="q-opt" onclick="answer(this,true,'qz-p1',1)"><span class="opt-bullet"></span>Long-tail keyword</button><button class="q-opt" onclick="answer(this,false,'qz-p1',1)"><span class="opt-bullet"></span>Brand keyword</button></div><div class="q-feedback">Classic long-tail — very specific, lower search volume, but very high buyer intent. These are your fastest wins as a new SEO player.</div></div>
+      <div class="q-item"><span class="q-num">Q 03</span><div class="q-text">What's the FIRST technical issue you should fix if your site has multiple problems?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p1',2)"><span class="opt-bullet"></span>Broken links (404 errors)</button><button class="q-opt" onclick="answer(this,false,'qz-p1',2)"><span class="opt-bullet"></span>Missing image alt texts</button><button class="q-opt" onclick="answer(this,true,'qz-p1',2)"><span class="opt-bullet"></span>No HTTPS (SSL certificate)</button><button class="q-opt" onclick="answer(this,false,'qz-p1',2)"><span class="opt-bullet"></span>Duplicate content</button></div><div class="q-feedback">HTTPS first. A non-secure site gets flagged by Google AND scares users away. It's a foundational trust signal that affects everything else.</div></div>
+      <div class="q-item"><span class="q-num">Q 04</span><div class="q-text">Who are your "SEO competitors"?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p1',3)"><span class="opt-bullet"></span>Only businesses in your exact industry</button><button class="q-opt" onclick="answer(this,false,'qz-p1',3)"><span class="opt-bullet"></span>Only businesses in your city</button><button class="q-opt" onclick="answer(this,true,'qz-p1',3)"><span class="opt-bullet"></span>Anyone ranking for your target keywords</button><button class="q-opt" onclick="answer(this,false,'qz-p1',3)"><span class="opt-bullet"></span>Only businesses bigger than yours</button></div><div class="q-feedback">A blog, a media outlet, or a completely different type of business can be your SEO competitor if they rank for the same keywords. Study anyone who outranks you.</div></div>
+      <div class="quiz-result" id="qz-p1-res"></div>
+      <button class="quiz-reset" onclick="resetQuiz('qz-p1')" style="display:none;" id="qz-p1-rst">↺ RETRY</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PHASE 2 -->
+<section id="p2" class="p2">
+<div class="wrap">
+  <div class="divider"></div>
+  <div class="sec-label">PHASE TWO · DAYS 31–60</div>
+  <div class="phase-banner"><span class="phase-tag">MISSION: FUEL YOUR ENGINES</span><h2>Content &amp; On-Page Optimisation</h2><p>Content is the fuel that powers SEO. You'll write and optimise the pages that rank for your target keywords, and master on-page SEO — the exact signals that tell Google what each page is about.</p></div>
+
+  <div class="week">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 5</span><span class="wk-emoji">✍️</span><span class="wk-title">On-Page SEO — Optimise Your Core Pages</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-solar"><b>WHAT IS ON-PAGE SEO?</b>On-page SEO is everything you do on each page to tell Google what it's about. Think of it as labelling your spacecraft clearly so Google instantly understands what's inside.</div>
+      <div class="tool-grid">
+        <div class="tc-card" style="border-color:rgba(255,201,74,0.2);"><div class="tn" style="color:var(--solar);">Title Tag</div><div class="td">55–60 characters. Include your keyword near the start. This is the blue link in Google results.</div></div>
+        <div class="tc-card" style="border-color:rgba(255,201,74,0.2);"><div class="tn" style="color:var(--solar);">Meta Description</div><div class="td">140–160 characters. Summarise the page. Include your keyword. The grey text under the title.</div></div>
+        <div class="tc-card" style="border-color:rgba(255,201,74,0.2);"><div class="tn" style="color:var(--solar);">H1 Heading</div><div class="td">One per page. Includes the primary keyword. The main headline visitors see on the page.</div></div>
+        <div class="tc-card" style="border-color:rgba(255,201,74,0.2);"><div class="tn" style="color:var(--solar);">URL Structure</div><div class="td">yoursite.com/seo-tips beats yoursite.com/?p=123. Short, readable, keyword-rich.</div></div>
+        <div class="tc-card" style="border-color:rgba(255,201,74,0.2);"><div class="tn" style="color:var(--solar);">Image Alt Text</div><div class="td">Describe every image with relevant keywords. Google reads alt text — it can't see images.</div></div>
+        <div class="tc-card" style="border-color:rgba(255,201,74,0.2);"><div class="tn" style="color:var(--solar);">Internal Links</div><div class="td">Link to other relevant pages on your site. Distributes SEO value and helps visitors navigate.</div></div>
+      </div>
+      <div class="tasks-label">✅ YOUR TASKS THIS WEEK</div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>List your 10 most important pages (Home, Services, About, top product pages)</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Write a new title tag and meta description for each page using the target keyword</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Ensure every page has exactly ONE H1 that includes the target keyword</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Add alt text to all images on your top 10 pages</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Add 2–3 internal links to and from each of your top pages</span></div>
+      <div class="warn">Never stuff keywords unnaturally. Write for humans first, Google second. Forced keyword use gets penalised — Google is smart enough to detect it.</div>
+    </div>
+  </div>
+
+  <div class="week">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 6</span><span class="wk-emoji">🌌</span><span class="wk-title">Content Strategy — Map Your Content Galaxy</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-solar"><b>THE PILLAR &amp; CLUSTER MODEL</b>Create one comprehensive "pillar page" on a broad topic, then create multiple "cluster" posts on related subtopics — all linking back to the pillar. This signals to Google you're a true authority on the subject.</div>
+      <div class="analogy">Your pillar page is the sun. Cluster posts are planets orbiting it. Together they create a gravitational field that pulls Google's attention to your entire orbit.</div>
+      <div class="info-box info-solar" style="margin-top:16px;"><b>EXAMPLE — Nutrition Coach</b>☀️ PILLAR: "The Complete Guide to Healthy Eating for Busy Professionals"<br><br>→ How to meal prep in 2 hours on Sunday<br>→ Best high-protein breakfasts under 10 minutes<br>→ How to eat healthy when travelling for work<br>→ The truth about intermittent fasting for busy people</div>
+      <div class="tasks-label">✅ YOUR TASKS THIS WEEK</div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Define 2–3 pillar topics for your business based on your Phase 1 keyword research</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>For each pillar, brainstorm 8–12 cluster post ideas using "People Also Ask" + your keyword list</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Create a content calendar: Post Title | Target Keyword | Publish Date | Status</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Write the outline for your first pillar page (at least 8–10 H2 headings)</span></div>
+      <div class="tip">Quality over quantity. 2 excellent articles per month beats 10 rushed, shallow ones. Google rewards depth, original insight, and genuine helpfulness — not volume.</div>
+    </div>
+  </div>
+
+  <div class="week">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 7</span><span class="wk-emoji">📡</span><span class="wk-title">Writing Content That Ranks</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-solar"><b>THE ANATOMY OF AN SEO ARTICLE</b>Great SEO content answers questions better than anyone else. It's structured so people AND Google can scan it easily. It keeps visitors engaged. Here's the formula.</div>
+      <div class="tool-grid">
+        <div class="tc-card"><div class="tn">Minimum Length</div><div class="td">1,200–2,500 words for blog posts. Pillar pages: 3,000–5,000 words.</div></div>
+        <div class="tc-card"><div class="tn">Structure</div><div class="td">H1 → Intro → H2 sections → H3 subsections. Use bullet points and bold key phrases.</div></div>
+        <div class="tc-card"><div class="tn">Keyword Use</div><div class="td">Mention your main keyword naturally 2–4 times per 1,000 words. Use synonyms too.</div></div>
+        <div class="tc-card"><div class="tn">E-E-A-T</div><div class="td">Experience, Expertise, Authoritativeness, Trust. Add credentials, cite sources, include real examples.</div></div>
+      </div>
+      <div class="tasks-label">✅ YOUR TASKS THIS WEEK</div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Write and publish your first full pillar page — review and personalise it even if you use a writer</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Optimise title tag, meta description, H1, URL, and image alt texts of the new page</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Add at least 3 internal links from the pillar to other pages, and link to the pillar from existing pages</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Compare your article to the top 3 ranking pages for your keyword — are you more comprehensive?</span></div>
+      <div class="tip">The "skyscraper technique": find the best existing article on your keyword, and make yours 10x better. More detailed, better examples, fresher data. It consistently works.</div>
+    </div>
+  </div>
+
+  <div class="week">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 8</span><span class="wk-emoji">📍</span><span class="wk-title">Local SEO — Dominate Your Neighbourhood Galaxy</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-solar"><b>WHAT IS LOCAL SEO?</b>If you serve customers in a specific location, local SEO is your highest-ROI activity. It's about appearing in Google Maps, the "local pack" (the 3 businesses shown above regular results), and searches like "plumber near me."</div>
+      <div class="tasks-label">✅ YOUR TASKS THIS WEEK</div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Claim and fully complete your Google Business Profile — photos, hours, description, services, Q&amp;A</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Make sure your Name, Address, Phone (NAP) is identical on your website, Google, Facebook, and all directories</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>List your business on 5–10 key directories: Yelp, TripAdvisor (if relevant), Yellow Pages, industry-specific ones</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Send a message to 10 happy clients asking for a Google review — include a direct link to make it easy</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Add a "city + service" page to your site if you serve multiple locations (e.g. "SEO Services in Dubai")</span></div>
+      <div class="warn">Never buy fake reviews. Google detects them and can suspend your Business Profile entirely. One genuine review is worth 100 fake ones.</div>
+    </div>
+  </div>
+
+  <div class="quiz-block" id="qz-p2">
+    <div class="quiz-hd" onclick="toggleQuiz('qz-p2')"><div class="quiz-hd-icon">🧪</div><div class="quiz-hd-text"><h3>TEST YOURSELF — PHASE II</h3><p>4 questions on Content &amp; On-Page SEO</p></div><div class="quiz-hd-arr">›</div></div>
+    <div class="quiz-body">
+      <div class="q-item"><span class="q-num">Q 01</span><div class="q-text">What is the ideal character length for a page title tag in Google results?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p2',0)"><span class="opt-bullet"></span>25–35 characters</button><button class="q-opt" onclick="answer(this,true,'qz-p2',0)"><span class="opt-bullet"></span>55–60 characters</button><button class="q-opt" onclick="answer(this,false,'qz-p2',0)"><span class="opt-bullet"></span>80–100 characters</button><button class="q-opt" onclick="answer(this,false,'qz-p2',0)"><span class="opt-bullet"></span>Length doesn't matter</button></div><div class="q-feedback">55–60 characters is the sweet spot. Shorter wastes valuable space; longer gets cut off with "..." in results — harming your click-through rate.</div></div>
+      <div class="q-item"><span class="q-num">Q 02</span><div class="q-text">In the pillar-and-cluster content model, what role does the pillar page play?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p2',1)"><span class="opt-bullet"></span>A short introductory post linking to external sites</button><button class="q-opt" onclick="answer(this,false,'qz-p2',1)"><span class="opt-bullet"></span>A page targeting the most niche keyword possible</button><button class="q-opt" onclick="answer(this,true,'qz-p2',1)"><span class="opt-bullet"></span>A comprehensive page on a broad topic that cluster posts link back to</button><button class="q-opt" onclick="answer(this,false,'qz-p2',1)"><span class="opt-bullet"></span>A paid landing page for Google Ads traffic</button></div><div class="q-feedback">The pillar is your comprehensive "hub" page. Cluster posts cover subtopics and link back to it, signalling topical authority to Google.</div></div>
+      <div class="q-item"><span class="q-num">Q 03</span><div class="q-text">What does E-E-A-T stand for in Google's quality guidelines?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p2',2)"><span class="opt-bullet"></span>Engagement, Efficiency, Accuracy, Traffic</button><button class="q-opt" onclick="answer(this,true,'qz-p2',2)"><span class="opt-bullet"></span>Experience, Expertise, Authoritativeness, Trust</button><button class="q-opt" onclick="answer(this,false,'qz-p2',2)"><span class="opt-bullet"></span>Exposure, Earnings, Ads, Time-on-page</button><button class="q-opt" onclick="answer(this,false,'qz-p2',2)"><span class="opt-bullet"></span>Editing, Embedding, Archiving, Tagging</button></div><div class="q-feedback">E-E-A-T: Experience, Expertise, Authoritativeness, Trustworthiness. Show your credentials, cite sources, include real examples, be accurate.</div></div>
+      <div class="q-item"><span class="q-num">Q 04</span><div class="q-text">For local SEO, what must be identical across your website, Google Business Profile, and all online directories?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p2',3)"><span class="opt-bullet"></span>Your logo and brand colours</button><button class="q-opt" onclick="answer(this,false,'qz-p2',3)"><span class="opt-bullet"></span>Your team photos and bios</button><button class="q-opt" onclick="answer(this,true,'qz-p2',3)"><span class="opt-bullet"></span>Your Name, Address, and Phone number (NAP)</button><button class="q-opt" onclick="answer(this,false,'qz-p2',3)"><span class="opt-bullet"></span>Your pricing and service descriptions</button></div><div class="q-feedback">NAP consistency is critical for local SEO. Even a small difference (e.g. "St." vs "Street") confuses Google and can significantly hurt your local rankings.</div></div>
+      <div class="quiz-result" id="qz-p2-res"></div>
+      <button class="quiz-reset" onclick="resetQuiz('qz-p2')" style="display:none;" id="qz-p2-rst">↺ RETRY</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PHASE 3 -->
+<section id="p3" class="p3">
+<div class="wrap">
+  <div class="divider"></div>
+  <div class="sec-label">PHASE THREE · DAYS 61–90</div>
+  <div class="phase-banner"><span class="phase-tag">MISSION: REACH ESCAPE VELOCITY</span><h2>Authority, Links &amp; Scale</h2><p>Build the authority signals that separate good rankings from great ones. Backlinks — other sites linking to yours — are one of Google's most powerful ranking factors. Measure results and plan what's next.</p></div>
+
+  <div class="week">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 9</span><span class="wk-emoji">🔗</span><span class="wk-title">Backlinks 101 — Build Your Gravitational Pull</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-nova"><b>WHAT ARE BACKLINKS?</b>A backlink is when another website links to yours. Think of each one as a vote of confidence. The more reputable sites that link to you, the more Google trusts your site — and the higher you rank. Quality beats quantity every single time.</div>
+      <div class="analogy">Backlinks are like gravitational fields from other planets pulling you into their orbit. The bigger and more respected the planet, the stronger the pull that elevates your position.</div>
+      <div class="tool-grid">
+        <div class="tc-card" style="border-color:rgba(255,94,126,0.2);"><div class="tn" style="color:var(--nova);">Guest Posts</div><div class="td">Write articles for industry blogs. Get an author bio with a link back to your site.</div></div>
+        <div class="tc-card" style="border-color:rgba(255,94,126,0.2);"><div class="tn" style="color:var(--nova);">PR &amp; Media</div><div class="td">Get featured in articles, podcasts, or news. Even local media carries real SEO weight.</div></div>
+        <div class="tc-card" style="border-color:rgba(255,94,126,0.2);"><div class="tn" style="color:var(--nova);">Resource Pages</div><div class="td">Find "best resources for [your industry]" pages and suggest your content be added.</div></div>
+        <div class="tc-card" style="border-color:rgba(255,94,126,0.2);"><div class="tn" style="color:var(--nova);">Partnerships</div><div class="td">Suppliers, clients, associations — ask them to link to your site from their partner pages.</div></div>
+      </div>
+      <div class="tasks-label">✅ YOUR TASKS THIS WEEK</div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>List 10 industry publications, blogs, or podcasts where you could contribute or be a guest expert</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Contact 5 partners or suppliers — ask them to add your site to their partner or resource page</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Sign up for HARO (Help A Reporter Out) — journalists quote experts, and you get links from major publications</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Create one "linkable asset" — a free checklist, original data, or tool that people will naturally link to</span></div>
+      <div class="warn">Never buy backlinks. Google's Penguin algorithm specifically hunts for purchased or spammy links and can penalise your entire site. Recovery is slow and painful.</div>
+    </div>
+  </div>
+
+  <div class="week">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 10</span><span class="wk-emoji">⚡</span><span class="wk-title">Content Velocity — Publish &amp; Optimise at Scale</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-nova"><b>CONTENT ACCELERATION</b>Execute your content calendar. Publish cluster articles, update old content, build a consistent rhythm. Google rewards sites that publish consistently over time.</div>
+      <div class="tasks-label">✅ YOUR TASKS THIS WEEK</div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Publish 2 cluster articles connected to your Phase 2 pillar pages</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Audit existing content: find articles older than 2 years and update with fresh data and examples</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Share every new article on LinkedIn, Instagram, newsletter — social signals are a real (if small) ranking factor</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Find and fix your 5 lowest-performing pages: add content, improve titles, or merge them with stronger pages</span></div>
+      <div class="tip">Keyword "cannibalisation" is when two pages compete for the same keyword. Google doesn't know which one to rank — so it may rank neither well. Fix it by merging pages or clearly differentiating their focus keywords.</div>
+    </div>
+  </div>
+
+  <div class="week">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 11</span><span class="wk-emoji">📊</span><span class="wk-title">Measure Everything — Read Your Instruments</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-nova"><b>YOUR SEO DASHBOARD</b>By now you should see early signals. Not massive rankings yet — but movement. Impressions rising in Search Console, some keywords in the top 20, maybe your first page-1 ranking. This week you formalise how you'll track progress going forward.</div>
+      <div class="tool-grid">
+        <div class="tc-card"><div class="tn">Organic Traffic</div><div class="td">Total visitors from Google. GA4 → Reports → Acquisition → Traffic Acquisition.</div></div>
+        <div class="tc-card"><div class="tn">Impressions &amp; CTR</div><div class="td">How often you appear in Google + what % click through. Search Console → Performance.</div></div>
+        <div class="tc-card"><div class="tn">Keyword Rankings</div><div class="td">Track your top 20 keywords weekly in Search Console or SERPWatcher (free plan available).</div></div>
+        <div class="tc-card"><div class="tn">Backlink Count</div><div class="td">Number of referring domains linking to you. Check via Search Console → Links or Ahrefs.</div></div>
+        <div class="tc-card"><div class="tn">Bounce Rate</div><div class="td">% of visitors who leave without engaging. High bounce on key pages? Improve the content.</div></div>
+        <div class="tc-card"><div class="tn">SEO Conversions</div><div class="td">Enquiries and purchases from organic traffic. The metric that ties SEO to actual revenue.</div></div>
+      </div>
+      <div class="tasks-label">✅ YOUR TASKS THIS WEEK</div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Build a simple monthly SEO report: traffic, impressions, rankings, backlinks, conversions</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Set up conversion tracking in GA4 for your key actions (form submit, phone click, purchase)</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Screenshot your current stats — you'll compare these in 30/60/90 days</span></div>
+    </div>
+  </div>
+
+  <div class="week">
+    <button class="week-hd" onclick="toggleW(this)"><span class="wk-tag">WEEK 12</span><span class="wk-emoji">🎯</span><span class="wk-title">Mission Review &amp; Next 90 Days</span><span class="wk-arr">›</span></button>
+    <div class="week-body">
+      <div class="info-box info-nova"><b>THE 90-DAY REVIEW</b>The real results from this sprint show fully in months 4–6. But by now you have what most businesses never build: a solid foundation, real content, backlinks, tracking, and — most importantly — the knowledge to keep going.</div>
+      <div class="analogy">You've cleared the atmosphere. You're not in orbit yet — but you've left the ground. The hardest part is over. Gravity weakens the higher you go.</div>
+      <div class="tasks-label">✅ YOUR FINAL TASKS</div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Run a full review: what changed in traffic, rankings, and backlinks since Day 1?</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Identify your top 3 performing pages — double down with more internal links, updates, and promotion</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Find your top 3 "almost there" keywords — pages ranking 11–20 — and optimise them for a quick jump to page 1</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Plan your next 90 days: 2 new pillar topics, 5+ cluster posts per topic, 10+ backlink targets</span></div>
+      <div class="task-item"><span class="tc" onclick="chk(this)"></span><span>Decide: continue DIY, hire a content writer, or bring in an SEO specialist for the next growth phase?</span></div>
+      <div class="tip">Pages ranking 11–20 are your biggest opportunity. They're 80% there. Adding 500 words, a better title, or one new backlink can push them to page 1 within weeks.</div>
+    </div>
+  </div>
+
+  <div class="quiz-block" id="qz-p3">
+    <div class="quiz-hd" onclick="toggleQuiz('qz-p3')"><div class="quiz-hd-icon">🧪</div><div class="quiz-hd-text"><h3>TEST YOURSELF — PHASE III</h3><p>4 questions on Authority, Links &amp; Scale</p></div><div class="quiz-hd-arr">›</div></div>
+    <div class="quiz-body">
+      <div class="q-item"><span class="q-num">Q 01</span><div class="q-text">One backlink from a major national newspaper vs. 100 backlinks from random low-quality directories — which is better?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p3',0)"><span class="opt-bullet"></span>The 100 links — more is always more</button><button class="q-opt" onclick="answer(this,false,'qz-p3',0)"><span class="opt-bullet"></span>About the same — all links count equally</button><button class="q-opt" onclick="answer(this,true,'qz-p3',0)"><span class="opt-bullet"></span>The 1 newspaper link — quality crushes quantity</button><button class="q-opt" onclick="answer(this,false,'qz-p3',0)"><span class="opt-bullet"></span>Depends entirely on the anchor text</button></div><div class="q-feedback">Quality crushes quantity in backlink building. One link from a trusted, high-authority source can move rankings more than 100 links from obscure directories.</div></div>
+      <div class="q-item"><span class="q-num">Q 02</span><div class="q-text">What is "keyword cannibalisation" and why is it a problem?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p3',1)"><span class="opt-bullet"></span>Using the same keyword in multiple meta descriptions</button><button class="q-opt" onclick="answer(this,true,'qz-p3',1)"><span class="opt-bullet"></span>Two pages on your site competing for the same keyword, confusing Google</button><button class="q-opt" onclick="answer(this,false,'qz-p3',1)"><span class="opt-bullet"></span>Copying keywords directly from competitor articles</button><button class="q-opt" onclick="answer(this,false,'qz-p3',1)"><span class="opt-bullet"></span>Using too many keywords in your H1 tag</button></div><div class="q-feedback">When two pages target the same keyword, Google doesn't know which one to rank — and may rank neither well. Fix it by merging pages or clearly differentiating their focus keywords.</div></div>
+      <div class="q-item"><span class="q-num">Q 03</span><div class="q-text">What is HARO and why is it useful for SEO?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p3',2)"><span class="opt-bullet"></span>A tool to automatically generate meta descriptions</button><button class="q-opt" onclick="answer(this,false,'qz-p3',2)"><span class="opt-bullet"></span>A paid backlink marketplace</button><button class="q-opt" onclick="answer(this,true,'qz-p3',2)"><span class="opt-bullet"></span>A platform where journalists request expert quotes — you respond and get a free link from a publication</button><button class="q-opt" onclick="answer(this,false,'qz-p3',2)"><span class="opt-bullet"></span>A Google Analytics plugin for tracking conversions</button></div><div class="q-feedback">HARO (Help A Reporter Out) connects journalists with experts. When you're quoted, you typically receive a backlink from a major media publication — one of the best free link-building tactics available.</div></div>
+      <div class="q-item"><span class="q-num">Q 04</span><div class="q-text">Pages ranking at positions 11–20 are your "almost there" keywords. What's the best strategy?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-p3',3)"><span class="opt-bullet"></span>Delete them and start fresh</button><button class="q-opt" onclick="answer(this,false,'qz-p3',3)"><span class="opt-bullet"></span>Ignore them — page 2 traffic isn't worth the effort</button><button class="q-opt" onclick="answer(this,false,'qz-p3',3)"><span class="opt-bullet"></span>Rewrite them with a completely different keyword</button><button class="q-opt" onclick="answer(this,true,'qz-p3',3)"><span class="opt-bullet"></span>Update and improve them — a small push can move them to page 1</button></div><div class="q-feedback">These are your biggest wins. They're 80% there. Adding 500 words, improving the title, or getting one new backlink can be enough to jump from page 2 to the top 10.</div></div>
+      <div class="quiz-result" id="qz-p3-res"></div>
+      <button class="quiz-reset" onclick="resetQuiz('qz-p3')" style="display:none;" id="qz-p3-rst">↺ RETRY</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- KPI -->
+<section id="kpi">
+<div class="wrap">
+  <div class="divider"></div>
+  <div class="sec-label">MISSION CONTROL</div>
+  <h2 class="sec-title">Your KPI Dashboard</h2>
+  <p class="sec-intro">Realistic benchmarks for a brand-new SEO effort on a small-to-medium business website. Results vary by industry, competition, and effort.</p>
+  <div class="kpi-grid">
+    <div class="kpi-card"><div class="kpi-ico">📈</div><div class="kpi-name">ORGANIC TRAFFIC</div><div class="kpi-val">+30–50%</div><div class="kpi-desc">Expected increase in organic sessions by Day 90 vs baseline</div></div>
+    <div class="kpi-card"><div class="kpi-ico">🔑</div><div class="kpi-name">KEYWORDS RANKING</div><div class="kpi-val">20–40</div><div class="kpi-desc">Keywords appearing in Google's top 50 by Day 90</div></div>
+    <div class="kpi-card"><div class="kpi-ico">🏆</div><div class="kpi-name">PAGE 1 RANKINGS</div><div class="kpi-val">3–8</div><div class="kpi-desc">Long-tail keywords on page 1 (positions 1–10)</div></div>
+    <div class="kpi-card"><div class="kpi-ico">🔗</div><div class="kpi-name">NEW BACKLINKS</div><div class="kpi-val">10–25</div><div class="kpi-desc">New referring domains pointing to your site</div></div>
+    <div class="kpi-card"><div class="kpi-ico">📝</div><div class="kpi-name">CONTENT PUBLISHED</div><div class="kpi-val">8–12</div><div class="kpi-desc">Optimised articles or pages published over 90 days</div></div>
+    <div class="kpi-card"><div class="kpi-ico">⭐</div><div class="kpi-name">GOOGLE REVIEWS</div><div class="kpi-val">+10–20</div><div class="kpi-desc">New Google Business reviews (local businesses)</div></div>
+  </div>
+  <div class="quiz-block" id="qz-kpi" style="margin-top:32px;">
+    <div class="quiz-hd" onclick="toggleQuiz('qz-kpi')"><div class="quiz-hd-icon">🧪</div><div class="quiz-hd-text"><h3>TEST YOURSELF — KPIs</h3><p>Quick check on your measurement knowledge</p></div><div class="quiz-hd-arr">›</div></div>
+    <div class="quiz-body">
+      <div class="q-item"><span class="q-num">Q 01</span><div class="q-text">Which metric best connects your SEO effort directly to business revenue?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-kpi',0)"><span class="opt-bullet"></span>Total number of keywords ranking</button><button class="q-opt" onclick="answer(this,false,'qz-kpi',0)"><span class="opt-bullet"></span>Number of impressions in Search Console</button><button class="q-opt" onclick="answer(this,true,'qz-kpi',0)"><span class="opt-bullet"></span>Conversions (enquiries, sign-ups, purchases) from organic traffic</button><button class="q-opt" onclick="answer(this,false,'qz-kpi',0)"><span class="opt-bullet"></span>Total number of backlinks</button></div><div class="q-feedback">Conversions from organic traffic is the ultimate metric. It proves SEO is making you money, not just traffic. Always set up conversion tracking in GA4 before reporting on SEO performance.</div></div>
+      <div class="q-item"><span class="q-num">Q 02</span><div class="q-text">Your organic traffic grew 35% in 90 days. Is this a good result?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-kpi',1)"><span class="opt-bullet"></span>No — you should expect 200%+ in 90 days</button><button class="q-opt" onclick="answer(this,true,'qz-kpi',1)"><span class="opt-bullet"></span>Yes — 30–50% is the realistic expectation for a 90-day effort</button><button class="q-opt" onclick="answer(this,false,'qz-kpi',1)"><span class="opt-bullet"></span>No — SEO should produce instant results from day one</button><button class="q-opt" onclick="answer(this,false,'qz-kpi',1)"><span class="opt-bullet"></span>Can't tell without knowing the moon phase</button></div><div class="q-feedback">35% in 90 days is solidly within expectations. Months 4–6 will typically show much larger jumps as Google fully trusts your site's growing authority.</div></div>
+      <div class="quiz-result" id="qz-kpi-res"></div>
+      <button class="quiz-reset" onclick="resetQuiz('qz-kpi')" style="display:none;" id="qz-kpi-rst">↺ RETRY</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glos">
+<div class="wrap">
+  <div class="divider"></div>
+  <div class="sec-label">FIELD MANUAL</div>
+  <h2 class="sec-title">SEO Glossary</h2>
+  <p class="sec-intro">Key terms — clear, human definitions. No fluff.</p>
+  <div class="gloss-grid">
+    <div class="gloss-card"><div class="gloss-term">SERP</div><div class="gloss-def">Search Engine Results Page — the page you see after typing into Google. Your goal is to appear as high as possible here.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Domain Authority</div><div class="gloss-def">A score (1–100) predicting how likely your site is to rank. More quality backlinks = higher DA.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Crawling &amp; Indexing</div><div class="gloss-def">Crawling is Google's bot visiting your pages. Indexing is Google adding them to its database. You need both to rank.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Canonical Tag</div><div class="gloss-def">A code snippet telling Google "this is the original version of this page." Prevents duplicate content penalties.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Organic Traffic</div><div class="gloss-def">Visitors who found you through Google without you paying for ads. The most sustainable traffic source there is.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Click-Through Rate</div><div class="gloss-def">The % of people who click your link in Google results. Better titles = higher CTR = more visitors.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Featured Snippet</div><div class="gloss-def">The box at the top of Google that directly answers a question. "Position Zero." Extremely high visibility.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Core Web Vitals</div><div class="gloss-def">Google's page experience scores: loading speed, responsiveness, and visual stability. All affect rankings.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Anchor Text</div><div class="gloss-def">The clickable text of a hyperlink. "SEO guide for beginners" is stronger anchor text than "click here."</div></div>
+    <div class="gloss-card"><div class="gloss-term">301 Redirect</div><div class="gloss-def">A permanent redirect from one URL to another. Use it when you change a URL so you don't lose its SEO value.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Schema Markup</div><div class="gloss-def">Code that helps Google understand your content — enabling rich results like star ratings and FAQs in search.</div></div>
+    <div class="gloss-card"><div class="gloss-term">E-E-A-T</div><div class="gloss-def">Experience, Expertise, Authoritativeness, Trustworthiness. Google's quality framework for assessing content.</div></div>
+  </div>
+  <div class="quiz-block" id="qz-glos" style="margin-top:32px;">
+    <div class="quiz-hd" onclick="toggleQuiz('qz-glos')"><div class="quiz-hd-icon">🧪</div><div class="quiz-hd-text"><h3>TEST YOURSELF — GLOSSARY</h3><p>Match the term to the definition</p></div><div class="quiz-hd-arr">›</div></div>
+    <div class="quiz-body">
+      <div class="q-item"><span class="q-num">Q 01</span><div class="q-text">What is "Position Zero" in Google search results?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-glos',0)"><span class="opt-bullet"></span>The first paid ad at the top of the page</button><button class="q-opt" onclick="answer(this,true,'qz-glos',0)"><span class="opt-bullet"></span>The featured snippet box that directly answers a query, above all organic results</button><button class="q-opt" onclick="answer(this,false,'qz-glos',0)"><span class="opt-bullet"></span>Your Google Business Profile listing in Maps</button><button class="q-opt" onclick="answer(this,false,'qz-glos',0)"><span class="opt-bullet"></span>The first image result in Google Images</button></div><div class="q-feedback">The Featured Snippet appears above all other organic results — "Position Zero." It shows a direct answer to a question, pulled from a webpage. Highly coveted for visibility.</div></div>
+      <div class="q-item"><span class="q-num">Q 02</span><div class="q-text">You change a popular page's URL. What should you implement to preserve its SEO value?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-glos',1)"><span class="opt-bullet"></span>A canonical tag</button><button class="q-opt" onclick="answer(this,false,'qz-glos',1)"><span class="opt-bullet"></span>A schema markup update</button><button class="q-opt" onclick="answer(this,true,'qz-glos',1)"><span class="opt-bullet"></span>A 301 redirect</button><button class="q-opt" onclick="answer(this,false,'qz-glos',1)"><span class="opt-bullet"></span>A new sitemap submission</button></div><div class="q-feedback">A 301 redirect permanently passes all SEO equity from the old URL to the new one. Without it, you lose all the ranking power that page had built up.</div></div>
+      <div class="q-item"><span class="q-num">Q 03</span><div class="q-text">Which is the strongest anchor text for a link to an article about email marketing tips?</div><div class="q-options"><button class="q-opt" onclick="answer(this,false,'qz-glos',2)"><span class="opt-bullet"></span>"Click here"</button><button class="q-opt" onclick="answer(this,false,'qz-glos',2)"><span class="opt-bullet"></span>"Read more"</button><button class="q-opt" onclick="answer(this,true,'qz-glos',2)"><span class="opt-bullet"></span>"Email marketing tips for small businesses"</button><button class="q-opt" onclick="answer(this,false,'qz-glos',2)"><span class="opt-bullet"></span>"This article"</button></div><div class="q-feedback">Descriptive anchor text tells Google exactly what the linked page is about. "Email marketing tips for small businesses" is a strong, keyword-rich anchor that reinforces the linked page's relevance.</div></div>
+      <div class="quiz-result" id="qz-glos-res"></div>
+      <button class="quiz-reset" onclick="resetQuiz('qz-glos')" style="display:none;" id="qz-glos-rst">↺ RETRY</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p style="font-family:var(--display);font-size:16px;color:#fff;margin-bottom:10px;letter-spacing:2px;">SEO IN 90 DAYS</p>
+    <p>YOUR <span class="gl">MISSION</span> IS NEVER OVER — ORBIT IS JUST THE BEGINNING</p>
+    <p style="margin-top:6px;">Keep publishing · Keep building links · Keep measuring</p>
+    <p style="margin-top:6px;">The universe rewards consistency.</p>
+  </div>
+</footer>
+
+<script>
+// Starfield
+const sf=document.getElementById('sf');
+for(let i=0;i<150;i++){const d=document.createElement('div');d.className='sd';const sz=Math.random()*2.2+0.4,op=Math.random()*0.6+0.1;d.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--o:${op};--d:${(Math.random()*4+1.5).toFixed(1)}s;`;sf.appendChild(d);}
+
+// Accordion
+function toggleW(btn){btn.closest('.week').classList.toggle('open');updateProgress();}
+
+// Tasks
+function chk(el){el.classList.toggle('done');el.textContent=el.classList.contains('done')?'✓':'';updateProgress();}
+
+// Progress
+function updateProgress(){const all=document.querySelectorAll('.tc').length,done=document.querySelectorAll('.tc.done').length;document.getElementById('pc').textContent=`${done}/${all}`;document.getElementById('pf').style.width=all?`${(done/all)*100}%`:'0%';}
+
+// Quiz
+function toggleQuiz(id){document.getElementById(id).classList.toggle('qopen');}
+const QS={};
+function answer(btn,correct,qzId,qIdx){
+  if(!QS[qzId])QS[qzId]={};
+  if(QS[qzId][qIdx]!==undefined)return;
+  QS[qzId][qIdx]=correct;
+  const opts=btn.closest('.q-options').querySelectorAll('.q-opt');
+  opts.forEach(o=>o.classList.add('disabled'));
+  btn.classList.add(correct?'correct':'wrong');
+  btn.querySelector('.opt-bullet').textContent=correct?'✓':'✗';
+  if(!correct){opts.forEach(o=>{if(o.getAttribute('onclick')&&o.getAttribute('onclick').includes('true')){o.classList.add('correct');o.querySelector('.opt-bullet').textContent='✓';}});}
+  const fb=btn.closest('.q-item').querySelector('.q-feedback');
+  if(fb){fb.classList.add('show',correct?'fb-ok':'fb-err');}
+  checkDone(qzId);
+}
+function checkDone(qzId){
+  const block=document.getElementById(qzId);
+  const total=block.querySelectorAll('.q-item').length;
+  if(Object.keys(QS[qzId]||{}).length<total)return;
+  const correct=Object.values(QS[qzId]).filter(Boolean).length;
+  const pct=Math.round((correct/total)*100);
+  const msgs=[[100,'🌟 Perfect score! You\'ve fully launched this phase. Onwards!'],[75,'Great orbit! Almost perfect — review the ones you missed.'],[50,'Halfway there! Review missed questions and try again.'],[25,'You\'re getting there — a few concepts need more review.'],[0,'Keep studying — re-read the section and try again. You\'ve got this! 🚀']];
+  let msg=msgs[4][1];
+  for(const[t,m]of msgs){if(pct>=t){msg=m;break;}}
+  const res=document.getElementById(`${qzId}-res`);
+  res.innerHTML=`<div class="qr-score">${correct}/${total}</div><div class="qr-msg">${msg}</div>`;
+  res.classList.add('show');
+  const rst=document.getElementById(`${qzId}-rst`);
+  if(rst)rst.style.display='inline-block';
+}
+function resetQuiz(qzId){
+  QS[qzId]={};
+  const block=document.getElementById(qzId);
+  block.querySelectorAll('.q-opt').forEach(o=>{o.classList.remove('correct','wrong','disabled');o.querySelector('.opt-bullet').textContent='';});
+  block.querySelectorAll('.q-feedback').forEach(f=>f.classList.remove('show','fb-ok','fb-err'));
+  const res=document.getElementById(`${qzId}-res`);
+  res.classList.remove('show');res.innerHTML='';
+  const rst=document.getElementById(`${qzId}-rst`);
+  if(rst)rst.style.display='none';
+}
+
+// Nav spy
+const secs=['intro','p1','p2','p3','kpi','glos'];
+const nbs=document.querySelectorAll('.nb');
+window.addEventListener('scroll',()=>{let c=0;secs.forEach((id,i)=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<130)c=i;});nbs.forEach((b,i)=>b.classList.toggle('active',i===c));},{passive:true});
+function goTo(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+updateProgress();
+</script>
+</body>
+</html>
